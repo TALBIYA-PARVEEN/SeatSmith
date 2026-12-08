@@ -1,5 +1,6 @@
 package com.talbiya.seatsmith.controller;
 
+import com.talbiya.seatsmith.dto.LoginRequest;
 import com.talbiya.seatsmith.dto.RegisterRequest;
 import com.talbiya.seatsmith.service.AuthService;
 
@@ -27,4 +28,15 @@ public class AuthController {
 
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
+
+
+    @PostMapping("/login")
+    public ResponseEntity<String> login(
+            @Valid @RequestBody LoginRequest request) {
+
+        String response = authService.login(request);
+
+        return ResponseEntity.ok(response);
+    }
+
 }
