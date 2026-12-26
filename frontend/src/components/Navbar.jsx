@@ -12,6 +12,8 @@ function Navbar() {
             <br />
 
             <Link to="/login">Login</Link>
+
+            <Link to="/payment">Try Dummy Payment Gateway</Link>
         </nav>
     );
 }

@@ -1,10 +1,12 @@
 
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { loginUser } from "../services/authService";
 
 function Login() {
 
     const [message, setMessage] = useState("");
+    const navigate = useNavigate();
 
     async function handleSubmit(e) {
         e.preventDefault();
@@ -17,8 +19,17 @@ function Login() {
         };
 
         try {
-            const response = await loginUser(userData);
-            setMessage(response);
+            const role = await loginUser(userData);
+
+            if (role === "ADMIN") {
+                navigate("/admin");
+            }
+            else if (role === "USER") {
+                navigate("/");
+            }
+            else {
+                setMessage("Invalid user role");
+            }
         }
         catch (error) {
             console.error("Login error:", error);
@@ -61,3 +72,4 @@ function Login() {
 }
 
 export default Login;
+
